@@ -5,8 +5,8 @@ $toolsDir = "$(Split-Path -Parent $MyInvocation.MyCommand.Definition)"
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
   unzipLocation  = $toolsDir
-  url64bit       = 'https://github.com/solidping/solidping/releases/download/v0.72.0/sp-windows-amd64.zip'
-  checksum64     = '967791441c1e4dd29129ee2c193c4c132ae40fb85cae1e710ef5df52cff7a4aa'
+  url64bit       = 'https://github.com/solidping/solidping/releases/download/v0.73.0/sp-windows-amd64.zip'
+  checksum64     = 'aed152f5d19c0d1c40f990897cc4d53416cc74385c1104696f36b763264739cc'
   checksumType64 = 'sha256'
 }
 
