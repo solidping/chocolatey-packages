@@ -6,13 +6,13 @@
     <title>SolidPing CLI (sp)</title>
     <authors>Florent Clairambault</authors>
     <owners>fclairamb</owners>
-    <packageSourceUrl>https://github.com/fclairamb/chocolatey-packages/tree/main/packages/solidping-client</packageSourceUrl>
+    <packageSourceUrl>https://github.com/solidping/chocolatey-packages/tree/main/packages/solidping-client</packageSourceUrl>
     <projectUrl>https://www.solidping.io</projectUrl>
-    <projectSourceUrl>https://github.com/fclairamb/solidping</projectSourceUrl>
+    <projectSourceUrl>https://github.com/solidping/solidping</projectSourceUrl>
     <docsUrl>https://docs.solidping.io</docsUrl>
-    <bugTrackerUrl>https://github.com/fclairamb/solidping/issues</bugTrackerUrl>
+    <bugTrackerUrl>https://github.com/solidping/solidping/issues</bugTrackerUrl>
     <iconUrl>https://www.solidping.io/img/logo.png</iconUrl>
-    <licenseUrl>https://github.com/fclairamb/solidping/blob/main/LICENSE</licenseUrl>
+    <licenseUrl>https://github.com/solidping/solidping/blob/main/LICENSE</licenseUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <copyright>Copyright (c) Florent Clairambault</copyright>
     <tags>solidping sp cli monitoring uptime uptime-monitoring status-page alerting healthcheck foss</tags>
@@ -29,7 +29,7 @@ In PowerShell, `sp` is a built-in alias of `Set-ItemProperty`: call the CLI as `
 
 Documentation: https://docs.solidping.io
 ]]></description>
-    <releaseNotes>https://github.com/fclairamb/solidping/releases/tag/v0.72.0</releaseNotes>
+    <releaseNotes>https://github.com/solidping/solidping/releases/tag/v0.72.0</releaseNotes>
   </metadata>
   <files>
     <file src="tools\**" target="tools" />
