@@ -168,7 +168,7 @@ jobs:
             # until its first version is approved). Skip with a warning then: a
             # later run pushes the latest version once moderation is done.
             if ($log -match '403') {
-              $releases = Invoke-RestMethod -Uri 'https://api.github.com/repos/fclairamb/solidping/releases?per_page=20' `
+              $releases = Invoke-RestMethod -Uri 'https://api.github.com/repos/solidping/solidping/releases?per_page=20' `
                 -Headers @{ Authorization = "Bearer $env:GH_TOKEN"; 'User-Agent' = 'chocolatey-packages-push' }
               foreach ($r in $releases) {
                 $v = $r.tag_name.TrimStart('v')

@@ -1,4 +1,4 @@
-# Updates every package built from fclairamb/solidping releases (solidping and
+# Updates every package built from solidping/solidping releases (solidping and
 # solidping-client) to the latest release.
 # SOLIDPING_TAG (e.g. v0.61.0) targets that release instead of the latest, and
 # SOLIDPING_PACKAGE limits the update to one package id: the resubmit run of the
@@ -13,15 +13,15 @@ $packages = [ordered]@{
   'solidping-client' = @('sp-windows-amd64.zip', 'sp-checksums.txt')
 }
 
-$releaseUrl = 'https://api.github.com/repos/fclairamb/solidping/releases/latest'
+$releaseUrl = 'https://api.github.com/repos/solidping/solidping/releases/latest'
 if ($env:SOLIDPING_TAG) {
-  $releaseUrl = "https://api.github.com/repos/fclairamb/solidping/releases/tags/$env:SOLIDPING_TAG"
+  $releaseUrl = "https://api.github.com/repos/solidping/solidping/releases/tags/$env:SOLIDPING_TAG"
 }
 $release = Invoke-RestMethod -Uri $releaseUrl `
   -Headers @{ Authorization = "Bearer $env:GH_TOKEN"; 'User-Agent' = 'chocolatey-packages-bump' }
 $tag = $release.tag_name
 $version = $tag.TrimStart('v')
-$base = "https://github.com/fclairamb/solidping/releases/download/$tag"
+$base = "https://github.com/solidping/solidping/releases/download/$tag"
 
 $bumped = @()
 foreach ($id in $packages.Keys) {
@@ -47,7 +47,7 @@ foreach ($id in $packages.Keys) {
 
   $n = Get-Content $nuspec -Raw
   $n = $n -replace '<version>[^<]+</version>', "<version>$version</version>"
-  $n = $n -replace '<releaseNotes>[^<]+</releaseNotes>', "<releaseNotes>https://github.com/fclairamb/solidping/releases/tag/$tag</releaseNotes>"
+  $n = $n -replace '<releaseNotes>[^<]+</releaseNotes>', "<releaseNotes>https://github.com/solidping/solidping/releases/tag/$tag</releaseNotes>"
   [IO.File]::WriteAllText((Resolve-Path $nuspec), $n)
 
   $i = Get-Content $install -Raw
